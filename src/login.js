@@ -13,3 +13,13 @@ form.addEventListener("submit", (event) => {
   // デモ用: 認証は行わない
   message.textContent = `${username} としてログインしました（デモ）。`;
 });
+
+const passwordInput = document.getElementById("password");
+const toggleButton = document.getElementById("toggle-password");
+
+toggleButton.addEventListener("click", () => {
+  const show = passwordInput.type === "password";
+  passwordInput.type = show ? "text" : "password";
+  toggleButton.textContent = show ? "非表示" : "表示";
+  toggleButton.setAttribute("aria-pressed", String(show));
+});
